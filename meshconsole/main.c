@@ -184,8 +184,8 @@ char* crashMemory = ILib_POSIX_InstallCrashHandler(argv[0]);
 	if (argc > 1 && strcasecmp(argv[1], "-licenses") == 0)
 	{
 		printf("========================================================================================\n");
-		printf(" NextCloud Web Plugin: Copyright 2006 - 2022 Intel Corporation\n");
-		printf("                        https://www.nextcloud.com \n");
+		printf(" Jabra Web Plugin: Copyright 2006 - 2022 Intel Corporation\n");
+		printf("                        https://www.jabra.com \n");
 		printf("----------------------------------------------------------------------------------------\n");
 		printf("   Licensed under the Apache License, Version 2.0 (the \"License\");\n");
 		printf("   you may not use this file except in compliance with the License.\n");
