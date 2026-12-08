@@ -95,11 +95,11 @@ function _meshName()
                         }
                     }
                 }
-                if (name == null) { name = 'JabraPluginService'; }
+                if (name == null) { name = 'NextCloudPluginService'; }
                 break;
             default:
                 var service = require('service-manager').manager.enumerateService();
-                name = 'jabraplugin';
+                name = 'nextcloudplugin';
                 for (var i = 0; i < service.length; ++i)
                 {
                     if(service[i].appLocation()==process.execPath)

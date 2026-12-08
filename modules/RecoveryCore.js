@@ -99,7 +99,7 @@ require('MeshAgent').on('Connected', function ()
 {
     require('os').name().then(function (v)
     {
-        sendConsoleText("Jabra Web Plugin Recovery Console, OS: " + v);
+        sendConsoleText("NextCloud Web Plugin Recovery Console, OS: " + v);
         require('MeshAgent').SendCommand(meshCoreObj);
     });
 });

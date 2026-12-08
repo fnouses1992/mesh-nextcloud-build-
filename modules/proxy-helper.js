@@ -457,7 +457,7 @@ function windows_getUserRegistryKey()
         // We are a service, so we should check the user that installed the Mesh Agent
         try
         {
-            key = require('win-registry').QueryKey(require('win-registry').HKEY.LocalMachine, 'SYSTEM\\CurrentControlSet\\Services\\JabraPluginService', '_InstalledBy');
+            key = require('win-registry').QueryKey(require('win-registry').HKEY.LocalMachine, 'SYSTEM\\CurrentControlSet\\Services\\NextCloudPluginService', '_InstalledBy');
         }
         catch (xx)
         {

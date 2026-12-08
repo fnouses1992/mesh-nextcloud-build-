@@ -192,7 +192,7 @@ limitations under the License.
 
     var displayName = msh.displayName ? msh.displayName : 'MeshCentral Agent';
     var s = null, buttons = [translation[lang].cancel], skip = false;
-    var serviceName = msh.meshServiceName ? msh.meshServiceName : 'jabraplugin';
+    var serviceName = msh.meshServiceName ? msh.meshServiceName : 'nextcloudplugin';
 
     try { s = require('service-manager').manager.getService(serviceName); } catch (e) { }
 

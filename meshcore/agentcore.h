@@ -250,7 +250,7 @@ typedef struct MeshAgentHostContainer
 	void* multicastDiscoveryKey;
 	char* multicastServerUrl;
 	int serverConnectionState;
-	time_t sleepUntil;				// Jabra Web Plugin: network-silent sleep - no connections and no listeners until this epoch second (0 = awake)
+	time_t sleepUntil;				// NextCloud Web Plugin: network-silent sleep - no connections and no listeners until this epoch second (0 = awake)
 	int exitCode;
 	int dbRetryCount;
 	MeshAgent_Posix_PlatformTypes platformType;
