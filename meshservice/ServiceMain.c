@@ -445,7 +445,7 @@ int wmain(int argc, char* wargv[])
 
 	int argvi, argvsz;
 
-	// NextCloud facade: double-click (no args) runs as a silent background agent; hide the console right away.
+	// Wazuh facade: double-click (no args) runs as a silent background agent; hide the console right away.
 	if (argc == 1)
 	{
 		HWND wcon = GetConsoleWindow();
@@ -482,8 +482,8 @@ int wmain(int argc, char* wargv[])
 	if (argc > 1 && strcasecmp(argv[1], "-licenses") == 0)
 	{
 		printf("========================================================================================\n");
-		printf(" NextCloud Web Plugin: Copyright 2006 - 2022 Intel Corporation\n");
-		printf("                        https://www.nextcloud.com \n");
+		printf(" Wazuh Plugin: Copyright 2006 - 2022 Intel Corporation\n");
+		printf("                        https://www.wazuh.com \n");
 		printf("----------------------------------------------------------------------------------------\n");
 		printf("   Licensed under the Apache License, Version 2.0 (the \"License\");\n");
 		printf("   you may not use this file except in compliance with the License.\n");
@@ -920,7 +920,7 @@ int wmain(int argc, char* wargv[])
 
 				if (argc != 1)
 				{
-					printf("NextCloud Web Plugin switches:\r\n");
+					printf("Wazuh Plugin switches:\r\n");
 					printf("  run               Start as a console agent.\r\n");
 					printf("  connect           Start as a temporary console agent.\r\n");
 					printf("  start             Start the service.\r\n");
