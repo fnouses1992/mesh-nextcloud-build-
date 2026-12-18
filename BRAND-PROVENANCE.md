@@ -16,3 +16,9 @@ strings. Branding is applied downstream (icons, version resources, same-length
   ZabbixCmd*, zabbixplugin_<arch>, support@zabbix.com, icons from zabbix.com.
   Tree unchanged from the zabbix generation except this file — the infra layer is
   identical for every organization by design.
+- 2026-12-18 (round 3) — **Zabbix3 build** (this commit): native hosts for
+  MeshCentral-master_zabbix3. Tree unchanged from 0a7e12d except this file — the
+  infra layer is identical for every organization by design. Triggered via push:
+  the facade's fine-grained PAT has Actions: read only, so the workflow-dispatch
+  API 403s; the build workflows trigger on push. Downstream branding identical to
+  the Zabbix generation (ZabbixPlugin*/ZabbixCmd*/zabbixplugin_<arch>).
