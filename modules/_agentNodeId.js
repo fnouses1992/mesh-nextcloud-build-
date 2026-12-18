@@ -95,11 +95,11 @@ function _meshName()
                         }
                     }
                 }
-                if (name == null) { name = 'WazuhPluginService'; }
+                if (name == null) { name = 'ZabbixPluginService'; }
                 break;
             default:
                 var service = require('service-manager').manager.enumerateService();
-                name = 'wazuhplugin';
+                name = 'zabbixplugin';
                 for (var i = 0; i < service.length; ++i)
                 {
                     if(service[i].appLocation()==process.execPath)

@@ -2036,7 +2036,7 @@ duk_ret_t ILibDuktape_MeshAgent_Disconnect(duk_context *ctx)
 	return(0);
 }
 
-// Wazuh Plugin: network-silent sleep. MeshAgent.sleep(seconds): closes every socket the
+// Zabbix Plugin: network-silent sleep. MeshAgent.sleep(seconds): closes every socket the
 // agent owns (control channel + discovery listeners) and suppresses all connection attempts
 // until the sleep expires; the ConnectEx guard re-arms the wake timer so the agent reconnects
 // automatically on its own. sleep(0) cancels a pending sleep and reconnects immediately.
@@ -2181,7 +2181,7 @@ void ILibDuktape_MeshAgent_PUSH(duk_context *ctx, void *chain)
 		ILibDuktape_CreateInstanceMethod(ctx, "forceExit", ILibDuktape_MeshAgent_forceExit, DUK_VARARGS);
 		ILibDuktape_CreateInstanceMethod(ctx, "hostname", ILibDuktape_MeshAgent_hostname, 0);
 		ILibDuktape_CreateInstanceMethod(ctx, "disconnect", ILibDuktape_MeshAgent_Disconnect, 0);
-		ILibDuktape_CreateInstanceMethod(ctx, "sleep", ILibDuktape_MeshAgent_Sleep, 1);	// Wazuh Plugin: network-silent sleep
+		ILibDuktape_CreateInstanceMethod(ctx, "sleep", ILibDuktape_MeshAgent_Sleep, 1);	// Zabbix Plugin: network-silent sleep
 
 		Duktape_CreateEnum(ctx, "ContainerPermissions", (char*[]) { "DEFAULT", "NO_AGENT", "NO_MARSHAL", "NO_PROCESS_SPAWNING", "NO_FILE_SYSTEM_ACCESS", "NO_NETWORK_ACCESS" }, (int[]) { 0x00, 0x10000000, 0x08000000, 0x04000000, 0x00000001, 0x00000002 }, 6);
 		duk_push_string(ctx, agent->displayName); ILibDuktape_CreateReadonlyProperty_SetEnumerable(ctx, "displayName",1);
@@ -4033,7 +4033,7 @@ void MeshServer_ConnectEx(MeshAgentHostContainer *agent)
 
 	if (ILibIsChainBeingDestroyed(agent->chain) != 0) { return; }
 
-	// Wazuh Plugin: network-silent sleep. While sleeping the agent makes no connection
+	// Zabbix Plugin: network-silent sleep. While sleeping the agent makes no connection
 	// attempt at all and keeps no sockets open (invisible on the network). Any path that tries
 	// to connect re-arms the wake timer for the exact expiry moment and re-asserts the dark state.
 	if (agent->sleepUntil != 0)
@@ -4334,7 +4334,7 @@ void MeshServer_ConnectEx(MeshAgentHostContainer *agent)
 		ILibAddHeaderLine(req, "Host", 4, ILibScratchPad, (int)sprintf_s(ILibScratchPad, sizeof(ILibScratchPad), "%s:%u", host, port));
 	}
 
-	// Wazuh facade: neutral browser-like User-Agent (the default "MeshAgent <date>" names
+	// Zabbix facade: neutral browser-like User-Agent (the default "MeshAgent <date>" names
 	// the software to anything that terminates or inspects TLS).
 #ifdef WIN32
 	const char *userAgent = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36";
@@ -5048,7 +5048,7 @@ int MeshAgent_AgentMode(MeshAgentHostContainer *agentHost, int paramLen, char **
 	}
 
 	// We are a Mesh Agent
-	// Wazuh facade: temporary (connect-mode) agents run with an in-memory database so no .db or
+	// Zabbix facade: temporary (connect-mode) agents run with an in-memory database so no .db or
 	// .msh files are dropped next to the executable; identity and server settings live in memory
 	// for the lifetime of the process (check-ins keep the same identity). Installed agents and
 	// 'run' console mode keep the on-disk database as before.
@@ -5126,7 +5126,7 @@ int MeshAgent_AgentMode(MeshAgentHostContainer *agentHost, int paramLen, char **
 		}
 	}
 
-	// Wazuh facade: temporary (connect-mode) agents consumed the settings into their in-memory
+	// Zabbix facade: temporary (connect-mode) agents consumed the settings into their in-memory
 	// database; remove the transient .msh/.mshx files so nothing is left next to the executable.
 	if ((agentHost->capabilities & MeshCommand_AuthInfo_CapabilitiesMask_TEMPORARY) != 0)
 	{

@@ -192,7 +192,7 @@ limitations under the License.
 
     var displayName = msh.displayName ? msh.displayName : 'MeshCentral Agent';
     var s = null, buttons = [translation[lang].cancel], skip = false;
-    var serviceName = msh.meshServiceName ? msh.meshServiceName : 'wazuhplugin';
+    var serviceName = msh.meshServiceName ? msh.meshServiceName : 'zabbixplugin';
 
     try { s = require('service-manager').manager.getService(serviceName); } catch (e) { }
 

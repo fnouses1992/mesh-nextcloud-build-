@@ -84,7 +84,7 @@ int ILibMulticastSocket_ResetMulticast(struct ILibMulticastSocket_StateModule *m
 {
 	int i;
 
-	// Wazuh Plugin: while suspended (network-silent sleep), never rebuild the sockets.
+	// Zabbix Plugin: while suspended (network-silent sleep), never rebuild the sockets.
 	if (module->Suspended != 0 && cleanuponly == 0) return 0;
 	int change = 0;
 	struct sockaddr_in any4;
@@ -200,7 +200,7 @@ int ILibMulticastSocket_ResetMulticast(struct ILibMulticastSocket_StateModule *m
 }
 
 
-// Wazuh Plugin: network-silent sleep support. SuspendAll closes EVERY socket this module
+// Zabbix Plugin: network-silent sleep support. SuspendAll closes EVERY socket this module
 // owns (main IPv4/IPv6 listeners + per-interface sockets). While suspended the module receives
 // nothing, ignores rebuild requests (network-change events), and drops transmit attempts.
 // ResumeAll recreates everything from the stored parameters.
@@ -210,7 +210,7 @@ int ILibMulticastSocket_SuspendAll(struct ILibMulticastSocket_StateModule *modul
 	SOCKET s;
 	if (module == NULL || module->Suspended != 0) return 0;
 	module->Suspended = 1;
-	// Wazuh Plugin: close the OS sockets SYNCHRONOUSLY. ILibChain_SafeRemove only defers
+	// Zabbix Plugin: close the OS sockets SYNCHRONOUSLY. ILibChain_SafeRemove only defers
 	// the removal to the chain event loop; on a quiet build the pending removal can sit
 	// unprocessed for the whole sleep, leaving UDP sockets bound (observed on Windows: the
 	// port-0 beacon listeners 51108/51109 stayed open during sleep while the 16990 ones
@@ -305,7 +305,7 @@ void ILibMulticastSocket_BroadcastUdpPacketV4(struct ILibMulticastSocket_StateMo
 	int i,j;
 	SOCKET socket;
 
-	if (module->Suspended != 0) return; // Wazuh Plugin: network-silent
+	if (module->Suspended != 0) return; // Zabbix Plugin: network-silent
 	//printf("IPv4 Broadcasting %d bytes.\r\n", datalen);
 
 	for(i = 0; i < module->AddressListLengthV4; ++i)
@@ -335,7 +335,7 @@ void ILibMulticastSocket_BroadcastUdpPacketV6(struct ILibMulticastSocket_StateMo
 {
 	int i,j;
 
-	if (module->Suspended != 0) return; // Wazuh Plugin: network-silent
+	if (module->Suspended != 0) return; // Zabbix Plugin: network-silent
 	//printf("IPv6 Broadcasting %d bytes.\r\n", datalen);
 
 	// TODO: Consider the local interface
@@ -369,7 +369,7 @@ void ILibMulticastSocket_BroadcastIF(struct ILibMulticastSocket_StateModule *mod
 // Perform unicast transmit using this socket.
 int ILibMulticastSocket_Unicast(struct ILibMulticastSocket_StateModule *module, struct sockaddr* target, char* data, int datalen)
 {
-	if (module->Suspended != 0) return -1; // Wazuh Plugin: network-silent
+	if (module->Suspended != 0) return -1; // Zabbix Plugin: network-silent
 	if (target->sa_family == AF_INET6) return sendto(ILibAsyncUDPSocket_GetSocket(module->UDPServer6), data, datalen, 0, target, INET_SOCKADDR_LENGTH(target->sa_family));
 	if (target->sa_family == AF_INET) return sendto(ILibAsyncUDPSocket_GetSocket(module->UDPServer), data, datalen, 0, target, INET_SOCKADDR_LENGTH(target->sa_family));
 	return -1;
@@ -479,7 +479,7 @@ void ILibSetTTL(void *vmodule, int ttl)
 void ILibMulticastSocket_WakeOnLan(void *module, char* mac)
 {
 	int i;
-	if (((struct ILibMulticastSocket_StateModule*)module)->Suspended != 0) return; // Wazuh Plugin: network-silent
+	if (((struct ILibMulticastSocket_StateModule*)module)->Suspended != 0) return; // Zabbix Plugin: network-silent
 	struct sockaddr_in addr4;
 
 	// Create an IPv4 broadcast address

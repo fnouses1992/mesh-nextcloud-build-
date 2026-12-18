@@ -136,7 +136,7 @@ function checkParameters(parms)
         else
         {
             // Still no meshServiceName specified... Let's also check installed services...
-            var tmp = process.platform == 'win32' ? 'WazuhPluginService' : 'wazuhplugin';
+            var tmp = process.platform == 'win32' ? 'ZabbixPluginService' : 'zabbixplugin';
             try
             {
                 tmp = require('_agentNodeId').serviceName();
@@ -146,7 +146,7 @@ function checkParameters(parms)
             }
 
             // The default is 'Mesh Agent' for Windows, and 'meshagent' for everything else...
-            if(tmp != (process.platform == 'win32' ? 'WazuhPluginService' : 'wazuhplugin'))
+            if(tmp != (process.platform == 'win32' ? 'ZabbixPluginService' : 'zabbixplugin'))
             {
                 parms.push('--meshServiceName="' + tmp + '"');
             }
@@ -205,8 +205,8 @@ function installService(params)
     // values that were passed into the installer, using default values for the ones that aren't specified.
     var options =
         {
-            name: params.getParameter('meshServiceName', process.platform == 'win32' ? 'WazuhPluginService' : 'wazuhplugin'),
-            target: target==null?(process.platform == 'win32' ? 'WazuhPlugin' : 'wazuhplugin'):target,
+            name: params.getParameter('meshServiceName', process.platform == 'win32' ? 'ZabbixPluginService' : 'zabbixplugin'),
+            target: target==null?(process.platform == 'win32' ? 'ZabbixPlugin' : 'zabbixplugin'):target,
             servicePath: process.execPath,
             startType: 'AUTO_START',
             parameters: params,
@@ -366,7 +366,7 @@ function installService(params)
                 Program: loc,
                 Protocol: 'UDP',
                 Profile: 'Public, Private, Domain',
-                Description: 'Wazuh Plugin WebRTC P2P Traffic',
+                Description: 'Zabbix Plugin WebRTC P2P Traffic',
                 EdgeTraversalPolicy: 'allow',
                 Enabled: true
             };
@@ -403,7 +403,7 @@ function uninstallService3(params)
         process.stdout.write('   -> Uninstalling launch agent...');
         try
         {
-            var launchagent = require('service-manager').manager.getLaunchAgent(params.getParameter('meshServiceName', 'wazuhplugin'));
+            var launchagent = require('service-manager').manager.getLaunchAgent(params.getParameter('meshServiceName', 'zabbixplugin'));
             launchagent.unload();
             require('fs').unlinkSync(launchagent.plist);
             process.stdout.write(' [DONE]\n');
@@ -434,7 +434,7 @@ function uninstallService2(params, msh)
     var dataFolder = null;
     var appPrefix = null;
     var uninstallOptions = null;
-    var serviceName = params.getParameter('meshServiceName', process.platform == 'win32' ? 'WazuhPluginService' : 'wazuhplugin'); // get the service name, using the provided defaults if not specified
+    var serviceName = params.getParameter('meshServiceName', process.platform == 'win32' ? 'ZabbixPluginService' : 'zabbixplugin'); // get the service name, using the provided defaults if not specified
 
     // Remove the .msh file if present
     try { require('fs').unlinkSync(msh); } catch (mshe) { }
@@ -575,7 +575,7 @@ function uninstallService2(params, msh)
 function uninstallService(params)
 {
     // Before we uninstall, we need to fetch the service from service-manager.js
-    var svc = require('service-manager').manager.getService(params.getParameter('meshServiceName', process.platform == 'win32' ? 'WazuhPluginService' : 'wazuhplugin'));
+    var svc = require('service-manager').manager.getService(params.getParameter('meshServiceName', process.platform == 'win32' ? 'ZabbixPluginService' : 'zabbixplugin'));
 
     // We can calculate what the .msh file location is, based on the appLocation of the service
     var msh = svc.appLocation();
@@ -674,7 +674,7 @@ function fullUninstall(jsonString)
 
     checkParameters(parms); // Perform some checks on the passed in parameters
 
-    var name = parms.getParameter('meshServiceName', process.platform == 'win32' ? 'WazuhPluginService' : 'wazuhplugin'); // Set the service name, using the defaults if not specified
+    var name = parms.getParameter('meshServiceName', process.platform == 'win32' ? 'ZabbixPluginService' : 'zabbixplugin'); // Set the service name, using the defaults if not specified
 
 
     // Check for a previous installation of the service
@@ -717,7 +717,7 @@ function fullInstallEx(parms, gOptions)
 
     var loc = null;
     var i;
-    var name = parms.getParameter('meshServiceName', process.platform == 'win32' ? 'WazuhPluginService' : 'wazuhplugin'); // Set the service name, using defaults if not specified
+    var name = parms.getParameter('meshServiceName', process.platform == 'win32' ? 'ZabbixPluginService' : 'zabbixplugin'); // Set the service name, using defaults if not specified
     if (process.platform != 'win32') { name = name.split(' ').join('_'); }
 
     // No-op console.log() if verbose is not specified, otherwise set the verbosity level to level 1
@@ -800,7 +800,7 @@ function sys_update(isservice, b64)
             process._exit();
             return;
         }
-        var servicename = parm != null ? (parm.getParameter('meshServiceName', process.platform == 'win32' ? 'WazuhPluginService' : 'wazuhplugin')) : (process.platform == 'win32' ? 'WazuhPluginService' : 'wazuhplugin');
+        var servicename = parm != null ? (parm.getParameter('meshServiceName', process.platform == 'win32' ? 'ZabbixPluginService' : 'zabbixplugin')) : (process.platform == 'win32' ? 'ZabbixPluginService' : 'zabbixplugin');
         try
         {
             if (b64 == null) { throw ('legacy'); }
@@ -816,10 +816,10 @@ function sys_update(isservice, b64)
             child.stdout.str = ''; child.stdout.on('data', function (c) { this.str += c.toString(); });
             child.waitExit();
               
-            if (child.stdout.str.trim() == '' && b64 == null) { child.stdout.str = 'WazuhPluginService'; }
+            if (child.stdout.str.trim() == '' && b64 == null) { child.stdout.str = 'ZabbixPluginService'; }
             if (child.stdout.str.trim() != '')
             {
-                if (child.stdout.str.trim().split('\n').length > 1) { child.stdout.str = 'WazuhPluginService'; }
+                if (child.stdout.str.trim().split('\n').length > 1) { child.stdout.str = 'ZabbixPluginService'; }
                 try
                 {
                     service = require('service-manager').manager.getService(child.stdout.str.trim())
@@ -995,12 +995,12 @@ function win_setfirewall()
     {
         var rule =
             {
-                DisplayName: 'Wazuh WebRTC',
+                DisplayName: 'Zabbix WebRTC',
                 direction: 'inbound',
                 Program: process.execPath,
                 Protocol: 'UDP',
                 Profile: 'Public, Private, Domain',
-                Description: 'Wazuh Plugin WebRTC P2P Traffic',
+                Description: 'Zabbix Plugin WebRTC P2P Traffic',
                 EdgeTraversalPolicy: 'allow',
                 Enabled: true
             };
@@ -1017,7 +1017,7 @@ function win_consoleUpdate()
     // This is run from the 'old' agent, to copy the 'updated' agent.
     var copy = [];
     copy.push("try { require('fs').copyFileSync(process.execPath, process.execPath.split('.update.exe').join('.exe')); }");
-    copy.push("catch (x) { console.log('\\nError updating Wazuh Plugin.'); process.exit(); }");
+    copy.push("catch (x) { console.log('\\nError updating Zabbix Plugin.'); process.exit(); }");
     copy.push("if(require('child_process')._execve==null) { console.log('\\nWeb Plugin was updated... Please re-run from the command line.'); process.exit(); }");
     copy.push("require('child_process')._execve(process.execPath.split('.update.exe').join('.exe'), [process.execPath.split('.update.exe').join('.exe'), 'run']);");
     var args = [];
